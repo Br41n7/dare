@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "Unique username" },
+        "full_name": { "type": "string", "description": "Full name" },
+        "avatar_url": { "type": "string", "description": "Avatar URL" },
+        "bio": { "type": "string", "description": "User bio" },
+        "points": { "type": "integer", "description": "Total points earned" },
+        "level": { "type": "integer", "description": "User level" },
+        "created_at": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["username", "points", "level", "created_at"]
+    },
+    "Dare": {
+      "title": "Dare",
+      "description": "A challenge created by a user",
+      "type": "object",
+      "properties": {
+        "creator_id": { "type": "string", "description": "UID of the creator" },
+        "title": { "type": "string", "description": "Title of the dare" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard", "legendary"] },
+        "category": { "type": "string", "enum": ["funny", "social", "fitness", "skill"] },
+        "reward_points": { "type": "integer" },
+        "is_public": { "type": "boolean" },
+        "expires_at": { "type": "string", "format": "date-time" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creator_id", "title", "description", "difficulty", "category", "reward_points", "is_public", "created_at"]
+    },
+    "DareAttempt": {
+      "title": "DareAttempt",
+      "description": "A user's attempt at a dare",
+      "type": "object",
+      "properties": {
+        "dare_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "status": { "type": "string", "enum": ["accepted", "completed", "failed", "expired"] },
+        "proof_url": { "type": "string" },
+        "proof_text": { "type": "string" },
+        "completed_at": { "type": "string", "format": "date-time" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dare_id", "user_id", "status", "created_at"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment on a dare",
+      "type": "object",
+      "properties": {
+        "dare_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "content": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dare_id", "user_id", "content", "created_at"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "A like on a dare",
+      "type": "object",
+      "properties": {
+        "dare_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dare_id", "user_id", "created_at"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": "Profile",
+      "description": "User profiles"
+    },
+    "/dares/{dareId}": {
+      "schema": "Dare",
+      "description": "Public and private dares"
+    },
+    "/dare_attempts/{attemptId}": {
+      "schema": "DareAttempt",
+      "description": "User attempts at dares"
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments on dares"
+    },
+    "/likes/{likeId}": {
+      "schema": "Like",
+      "description": "Likes on dares"
+    }
+  }
+}

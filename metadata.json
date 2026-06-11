@@ -1,0 +1,8 @@
+{
+  "name": "Daring",
+  "description": "A modern social app for creating, accepting, and completing dares with proof and leaderboards.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
